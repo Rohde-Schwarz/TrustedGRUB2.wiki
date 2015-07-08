@@ -21,8 +21,11 @@ For example this command chain could be used to calculate this:
 
 First you should determine the size of your core.img. This size is contained in the diskboot.img.
 
-    dd if=/dev/sdX bs=512 skip=1 count=1 | hexdump -C
+    dd if=/dev/sdX bs=1 skip=1020 count=2 | hexdump -d
 
-    dd if=/dev/sdX bs=1 skip=1020 count=1 | hexdump -d
+After this, replace the number of sectors of the core.img in the following command and measure the core.img:
 
     dd if=/dev/sdX bs=512 skip=2 count=NumberOfSectorsCoreIMG | sha1sum
+
+Finally compute PCR9. As explained above for PCR 8.
+
